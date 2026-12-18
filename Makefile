@@ -14,19 +14,12 @@ MCU        := stm8s103f3
 PROGRAMMER := stlinkv2
 
 # ---------------------------------------------------------------------------
-# Sources: every .c and .s under src/ (any depth). main.c is always linked
-# first, because SDCC requires the file containing main() to come first.
-# ---------------------------------------------------------------------------
 MAIN       := $(SRC)/main.c
 C_SRCS     := $(MAIN) $(filter-out $(MAIN),$(sort $(shell find $(SRC) -type f -name '*.c' 2>/dev/null)))
 S_SRCS     := $(sort $(shell find $(SRC) -type f -name '*.s' 2>/dev/null))
 
-# Every directory under include/ becomes a -I path, so headers can be
-# included by bare name: #include "gpio.h"
 INCLUDES   := $(addprefix -I,$(shell find $(INC_DIR) -type d 2>/dev/null))
 
-# Objects mirror the src/ tree. C and asm get separate trees so a .c and a
-# .s with the same name never overwrite each other's .rel/.lst files.
 C_OBJS     := $(C_SRCS:$(SRC)/%.c=$(BUILD)/c/%.rel)
 S_OBJS     := $(S_SRCS:$(SRC)/%.s=$(BUILD)/s/%.rel)
 DEPS       := $(C_OBJS:.rel=.d)
