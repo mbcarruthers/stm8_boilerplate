@@ -30,10 +30,13 @@ CFLAGS     := -mstm8 $(INCLUDES)
 ASFLAGS    := -lo $(INCLUDES)
 LDFLAGS    := -mstm8 --out-fmt-ihx
 
+
 .DEFAULT_GOAL := help 
 .PHONY: all flash clean list help 
 
 all: $(TARGET) ## build everything 
+
+asm: $(S_OBJS) 
 
 help: ## help command 
 	@awk 'BEGIN {FS = ":.*##"; printf "\nAvailable commands:\n"} \
